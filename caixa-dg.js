@@ -40,7 +40,7 @@ host.style.setProperty('box-sizing','border-box');
 
 host.innerHTML='<section id="jholsom-dgcalc">'+
 '<h2>CALCULADORA DE CAIXAS | CAIXA DG INVERTIDA | JHOLSOM</h2>'+
-'<p>Caixa DG invertida: falante virado para dentro, no fundo de uma boca (horn) com as 4 paredes inclinadas, e duto r\u00e9gua em cima, dividido em 3 por 2 travessas. Calcula o duto, a sintonia da boca, as medidas da caixa, o travamento e o plano de corte, para 1 ou 2 falantes.</p>'+
+'<p>Caixa DG invertida: falante virado para dentro, no fundo de uma boca (horn) reta, e duto r\u00e9gua em cima, travado por 1 ou 2 travessas. Calcula o duto, a sintonia da boca, as medidas da caixa, o travamento e o plano de corte, para 1 ou 2 falantes.</p>'+
 '<div id="jd-example" style="margin:0 0 6px;padding:10px 14px;border-radius:8px;background:#102a25;border:1px solid #236d52;color:#b5f5d0;font-size:14px"><b>Exemplo j\u00e1 preenchido:</b> 2 falantes JBL Tornado 15SWT-3000 (1500 W), 120 litros, sintonia de 45 Hz, boca de 20 cm e altura do duto sugerida pela calculadora. Para o seu projeto, troque os dados pelos do seu falante e clique em Calcular caixa.</div>'+
 '<div class="jh-layout"><div class="jh-left">'+
 '<div class="jh-panel"><h3>1. Alto-falantes</h3><div class="jh-grid">'+
@@ -71,7 +71,8 @@ field('other','Outros deslocamentos internos (litros)',0,'0','200','0.1')+
 '<div class="jh-panel"><h3>3. Duto r\u00e9gua e boca (horn)</h3><div class="jh-grid">'+
 field('clen','Profundidade da boca / horn (cm)',20,'5','200','0.1')+
 field('dh','Altura do duto (cm) \u2014 em branco: a calculadora sugere',"",'2','40','0.1')+
-'</div><div class="jh-hint">O duto r\u00e9gua vai em cima, na largura toda de cada c\u00e2mara, da frente at\u00e9 passar a madeira do falante, e leva 2 travessas que dividem ele em 3 dutinhos (a espessura delas j\u00e1 \u00e9 descontada). Em branco, a altura do duto sai sugerida para o ar n\u00e3o assoprar. A boca (horn) \u00e9 a parte da frente at\u00e9 a madeira do falante: o padr\u00e3o no carro \u00e9 20 cm; pared\u00e3o ou carretinha usam 30 ou 40 cm. Boca maior toca mais grave.</div></div>'+
+select('dtrav','Travessas do duto (por c\u00e2mara)',[['auto','Autom\u00e1tico (pelo tamanho do falante)'],['1','1 travessa (duto dividido em 2)'],['2','2 travessas (duto dividido em 3)']],'auto')+
+'</div><div class="jh-hint">O duto r\u00e9gua vai em cima, na largura toda de cada c\u00e2mara, da frente at\u00e9 passar a madeira do falante, e leva travessas em p\u00e9 para a madeira n\u00e3o vibrar. Autom\u00e1tico: at\u00e9 12" leva 1 travessa (2 dutinhos); 15" ou mais leva 2 travessas (3 dutinhos). A espessura delas \u00e9 descontada da \u00e1rea do duto e o comprimento \u00e9 recalculado para manter a sintonia. Em branco, a altura do duto sai sugerida para o ar n\u00e3o assoprar. A boca (horn) \u00e9 reta, da frente at\u00e9 a madeira do falante: o fundo da caixa, as laterais e a t\u00e1bua do duto j\u00e1 formam a boca. O padr\u00e3o no carro \u00e9 20 cm; pared\u00e3o ou carretinha usam 30 ou 40 cm. Boca maior toca mais grave.</div></div>'+
 '<div class="jh-panel"><h3>4. Madeira e medidas</h3><div class="jh-grid">'+
 field('wood','Espessura da madeira (mm)',15,'3','60','1')+
 '<div class="jh-check"><input id="jd-double" type="checkbox"><label for="jd-double">Frente dupla</label></div>'+
@@ -95,7 +96,7 @@ field('hext','Altura externa (cm)',"",'10','300','0.1')+
 '<div class="jh-alerts" id="jd-alerts"></div>'+
 '<div id="jd-buildwrap"></div>'+
 '</div></div>'+
-'<div class="jh-note">Comprimento do duto pelo m\u00e9todo de Helmholtz (som a 340 m/s), com a \u00e1rea dos 3 dutinhos de cada c\u00e2mara e o raio equivalente (corre\u00e7\u00e3o de 1,38 \u00d7 raio). O duto come\u00e7a na frente da caixa, passa por cima da boca e entra na c\u00e2mara de tr\u00e1s; o volume dele dentro da c\u00e2mara, a t\u00e1bua de baixo do duto e o travamento j\u00e1 s\u00e3o descontados. A boca toca na frequ\u00eancia de um quarto de onda (34300 \u00f7 4 \u00f7 profundidade em cm). Velocidade do ar estimada no pior caso: falante no Xmax perto da sintonia. At\u00e9 5% da velocidade do som (\u224817 m/s) \u00e9 tranquilo; acima de 8% (\u224827 m/s) o duto tende a assoprar. Os valores s\u00e3o aproximados: confira antes de cortar.</div>'+
+'<div class="jh-note">Comprimento do duto pelo m\u00e9todo de Helmholtz (som a 340 m/s), com a \u00e1rea dos dutinhos de cada c\u00e2mara e o raio equivalente (corre\u00e7\u00e3o de 1,38 \u00d7 raio). O duto come\u00e7a na frente da caixa, passa por cima da boca e entra na c\u00e2mara de tr\u00e1s; o volume dele dentro da c\u00e2mara, a t\u00e1bua de baixo do duto e o travamento j\u00e1 s\u00e3o descontados. A boca toca na frequ\u00eancia de um quarto de onda (34300 \u00f7 4 \u00f7 profundidade em cm). Velocidade do ar estimada no pior caso: falante no Xmax perto da sintonia. At\u00e9 5% da velocidade do som (\u224817 m/s) \u00e9 tranquilo; acima de 8% (\u224827 m/s) o duto tende a assoprar. Os valores s\u00e3o aproximados: confira antes de cortar.</div>'+
 '</section>';
 
 function field(id,label,value,min,max,step){
@@ -151,8 +152,9 @@ var A,Hi,h,hAuto=$('dh').value.trim()==='';
 if(fixed){A=(v.wext-(n+1)*t)/n;Hi=v.hext-2*t;
 if(A<=0||Hi<=0){fail('Largura ou altura externa pequena demais para essa espessura de madeira.');return;}}
 else A=Math.round((cone+14)*2)/2;
-var ws0=A-2*t;
-if(ws0<=6){fail('A c\u00e2mara ficou estreita demais para o duto com as 2 travessas. Aumente a largura.');return;}
+var dtm=$('dtrav').value,nd=dtm==='auto'?(v.size>=15?2:1):Number(dtm),nds=nd+1;
+var ws0=A-nd*t;
+if(ws0<=6){fail('A c\u00e2mara ficou estreita demais para o duto com '+nd+' travessa'+(nd>1?'s':'')+'. Aumente a largura.');return;}
 /* Altura do duto: sugerida para o ar ficar em uns 10 m/s */
 if(hAuto)h=Math.max(3,Math.ceil(volVel/10/ws0*10000*2)/2);
 else{h=check('dh');if(h===null)return;}
@@ -161,7 +163,7 @@ var fitTry,Hm,s,Ac,radius,Vc,effLen,len,Lcm,Lb,falta,rente,longo,Lr,FbReal,vel,p
 for(fitTry=0;fitTry<60;fitTry++){
 if(!fixed)Hi=Math.max(A,cone+6)+h+t;
 Hm=Hi-h-t;
-s=Math.min(A,Hm,cone*0.95+3);
+s=Hm;
 if(Hm<cone*0.92+2){fail('A boca ficou baixa demais para o falante de '+v.size+'": sobram '+fmt(Hm,1)+' cm de altura abaixo do duto. Aumente a altura da caixa ou diminua a altura do duto.');return;}
 
 /* Duto r\u00e9gua em cima, dividido em 3 por 2 travessas */
@@ -172,7 +174,7 @@ if(len<=0){fail('Esta combina\u00e7\u00e3o exige comprimento de duto zero ou neg
 Lb=Math.max(Lcm,Lc+ft),falta=Lc+ft-Lcm,rente=falta>=0&&falta<=1,longo=falta>1,Lr=Math.max(Lb-Lc-ft,0.01);
 FbReal=(340/(2*Math.PI))*Math.sqrt(Ac/(Vc*(Lb/100+1.377*radius)));
 vel=volVel/Ac,pct=vel/343*100,velCls=pct<=5?'':(pct<=8?'jh-warn':'jh-bad');
-hMin=volVel/17/ws0*10000,wsl=(ws0)/3;
+hMin=volVel/17/ws0*10000,wsl=ws0/nds;
 ductC=A*(h+t)*Lr/1000;
 
 /* Travamento (na c\u00e2mara de tr\u00e1s) */
@@ -189,15 +191,14 @@ if(!hAuto||Lr+h<=Di||h<=3||volVel/(ws0*(h-0.5)/10000)>15)break;
 h-=0.5;}
 var C=Lc+ft+Di,We=n*A+(n+1)*t,He=Hi+2*t,De=C+t;
 var gross=grossC*n,portVol=ductC*n,brVol=brC*n;
-var lt=Math.sqrt(Lc*Lc+Math.pow((Hm-s)/2,2)),ls=Math.sqrt(Lc*Lc+Math.pow((A-s)/2,2));
-v.n=n;v.A=A;v.Hi=Hi;v.Hm=Hm;v.h=h;v.s=s;v.ws=wsl;v.Di=Di;v.t=t;v.ft=ft;v.C=C;v.L=Lb;v.Lc=Lc;v.trav={m:tm,bw:bw,zc:zc,vLen:vLen};v.cf=cf;
+v.nd=nd;v.nds=nds;v.n=n;v.A=A;v.Hi=Hi;v.Hm=Hm;v.h=h;v.s=s;v.ws=wsl;v.Di=Di;v.t=t;v.ft=ft;v.C=C;v.L=Lb;v.Lc=Lc;v.trav={m:tm,bw:bw,zc:zc,vLen:vLen};v.cf=cf;
 
 /* Cards */
 $('message').innerHTML='';
 $('results').innerHTML=
 card('Comprimento do duto (da boca para dentro)',fmt(Lb,1)+' cm')+
 card('Altura do duto'+(hAuto?' (sugerida)':''),fmt(h,1)+' cm')+
-card('Duto em cima, por c\u00e2mara','3 dutinhos de '+fmt(wsl,1)+' \u00d7 '+fmt(h,1)+' cm')+
+card('Duto em cima, por c\u00e2mara',nds+' dutinhos de '+fmt(wsl,1)+' \u00d7 '+fmt(h,1)+' cm')+
 card('Boca (horn): sintonia','toca em '+fmt(cf,0)+' Hz')+
 card('Boca (horn): profundidade',fmt(Lc,1)+' cm')+
 card('Velocidade do ar no duto',fmt(vel,1)+' m/s ('+fmt(pct,1)+'%)',velCls)+
@@ -227,7 +228,7 @@ if(longo)al.push(['jh-red','O duto vai da boca at\u00e9 passar a madeira do fala
 if(rente)al.push(['','O duto ('+fmt(Lcm,1)+' cm) ficou rente com a boca mais a madeira do falante ('+fmt(Lc+ft,1)+' cm). Na pr\u00e1tica d\u00e1 certo: a t\u00e1bua de baixo do duto sai com '+fmt(Lb,1)+' cm.']);
 else if(!longo&&Lr<3)al.push(['','O duto passa s\u00f3 '+fmt(Lr,1)+' cm da madeira do falante. Funciona, mas confira na montagem: o duto precisa atravessar a madeira do falante.']);
 al.push(['','Boca (horn) de '+fmt(Lc,1)+' cm tocando em '+fmt(cf,0)+' Hz'+(n>1?', uma para cada falante':'')+'. O padr\u00e3o no carro \u00e9 uns 20 cm; quem tem espa\u00e7o (pared\u00e3o, carretinha) usa 30 ou 40 cm, e a boca toca mais grave.']);
-al.push(['','Duto em cima com 2 travessas por c\u00e2mara (3 dutinhos de '+fmt(wsl,1)+' cm): elas seguram a press\u00e3o e n\u00e3o deixam a madeira do duto vibrar. A espessura delas j\u00e1 est\u00e1 descontada da \u00e1rea do duto.']);
+al.push(['','Duto em cima com '+nd+' travessa'+(nd>1?'s':'')+' por c\u00e2mara ('+nds+' dutinhos de '+fmt(wsl,1)+' cm): '+(nd>1?'elas seguram':'ela segura')+' a press\u00e3o e n\u00e3o deixam a madeira do duto vibrar. A espessura delas j\u00e1 est\u00e1 descontada da \u00e1rea do duto.']);
 if(tm!=='none')al.push(['','Travamento da c\u00e2mara de tr\u00e1s: '+(tm==='x'?'cruz, uma barra vertical de '+fmt(vLen,1)+' cm e uma horizontal de '+fmt(hLen,1)+' cm, cruzadas no meio com encaixe a meia-madeira':'uma travessa horizontal de '+fmt(hLen,1)+' cm')+(n>1?', em cada c\u00e2mara':'')+', com barras de '+bw+' cm \u00d7 '+fmt(t*10,0)+' mm. Confira se o \u00edm\u00e3 do falante n\u00e3o encosta nela.']);
 if(n>1)al.push(['','C\u00e2maras separadas: '+(n-1)+' divis\u00f3ria'+(n>2?'s':'')+' da frente at\u00e9 a traseira. Cada c\u00e2mara tem '+fmt(v.net/n,1)+' L l\u00edquidos, um falante, a sua boca e o seu duto.']);
 var ah='';for(i=0;i<al.length;i++)ah+='<div class="'+al[i][0]+'">'+al[i][1]+'</div>';
@@ -241,9 +242,7 @@ P.push({n:'Laterais',q:2,w:C,h:Hi,k:'S',dw:'profundidade',dh:'altura'});
 if(n>1)P.push({n:'Divis\u00f3ria (separa as c\u00e2maras)',q:n-1,w:C,h:Hi,k:'CT',dw:'profundidade',dh:'altura'});
 P.push({n:'Traseira',q:1,w:We,h:He,k:'K',dw:'largura',dh:'altura'});
 P.push({n:'T\u00e1bua de baixo do duto (separa o duto da boca)',q:n,w:A,h:Lb,k:'DP',dw:'largura',dh:'comprimento'});
-P.push({n:'Travessas do duto (2 por c\u00e2mara)',q:2*n,w:Lb,h:h,k:'DT',dw:'comprimento',dh:'altura'});
-P.push({n:'Boca: paredes de cima e de baixo',q:2*n,w:A,w2:s,h:lt,trap:1,k:'HT',dw:'na frente',dw2:'no fundo',dh:'inclinada'});
-P.push({n:'Boca: paredes dos lados',q:2*n,w:Hm,w2:s,h:ls,trap:1,k:'HS',dw:'na frente',dw2:'no fundo',dh:'inclinada'});
+P.push({n:'Travessas do duto ('+nd+' por c\u00e2mara)',q:nd*n,w:Lb,h:h,k:'DT',dw:'comprimento',dh:'altura'});
 if(tm!=='none'){P.push({n:'Travessa horizontal ('+bw+' cm de largura)',q:nH*n,w:hLen,h:bw,k:'TH',dw:'comprimento',dh:'largura'});if(nV)P.push({n:'Travessa vertical ('+bw+' cm de largura)',q:nV*n,w:vLen,h:bw,k:'TV',dw:'comprimento',dh:'largura'});}
 var tb='',area=0,dr='';
 for(i=0;i<P.length;i++){
@@ -258,11 +257,11 @@ $('buildwrap').innerHTML='<div class="jh-panel"><h3>6. Medidas e plano de corte<
 '<tr><td>Largura'+(n>1?' (cada c\u00e2mara por dentro)':'')+'</td><td class="n">'+fmt(We,1)+' cm</td><td class="n">'+fmt(A,1)+' cm</td></tr>'+
 '<tr><td>Altura (boca + duto)</td><td class="n">'+fmt(He,1)+' cm</td><td class="n">'+fmt(Hm,1)+' + '+fmt(h,1)+' cm</td></tr>'+
 '<tr><td>Profundidade total / c\u00e2mara de tr\u00e1s</td><td class="n">'+fmt(De,1)+' cm</td><td class="n">'+fmt(Di,1)+' cm</td></tr>'+
-'<tr><td>Boca: profundidade / fundo quadrado</td><td class="n">'+fmt(Lc,1)+' cm</td><td class="n">'+fmt(s,1)+' \u00d7 '+fmt(s,1)+' cm</td></tr>'+
-'<tr><td>Duto: 3 dutinhos por c\u00e2mara</td><td class="n">'+fmt(wsl,1)+' \u00d7 '+fmt(h,1)+' cm</td><td class="n">'+fmt(Lb,1)+' cm de comprimento</td></tr>'+
+'<tr><td>Boca (reta): profundidade / abertura</td><td class="n">'+fmt(Lc,1)+' cm</td><td class="n">'+fmt(A,1)+' \u00d7 '+fmt(Hm,1)+' cm</td></tr>'+
+'<tr><td>Duto: '+nds+' dutinhos por c\u00e2mara</td><td class="n">'+fmt(wsl,1)+' \u00d7 '+fmt(h,1)+' cm</td><td class="n">'+fmt(Lb,1)+' cm de comprimento</td></tr>'+
 '</table><br><table><tr><th>Pe\u00e7a (MDF '+v.wood+' mm)</th><th class="n">Qtde</th><th class="n">Medida</th></tr>'+tb+
 '<tr><td><b>Total de chapa</b></td><td></td><td class="n"><b>'+fmt(area,2)+' m\u00b2</b></td></tr></table>'+
-'<div class="jh-hint">Ordem de montagem: tampo e fundo v\u00e3o inteiros, na largura toda da caixa. As laterais'+(n>1?' e a divis\u00f3ria':'')+' encaixam entre o tampo e o fundo, e a traseira inteira fecha por tr\u00e1s. A frente fica aberta: embaixo \u00e9 a boca (horn), em cima \u00e9 o duto. A t\u00e1bua de baixo do duto vai na largura da c\u00e2mara, a '+fmt(h,1)+' cm do tampo, da frente at\u00e9 '+fmt(Lb,1)+' cm para dentro, e as 2 travessas do duto ficam em p\u00e9 entre ela e o tampo, dividindo o duto em 3 dutinhos de '+fmt(wsl,1)+' cm. A madeira do falante ('+fmt(A,1)+' \u00d7 '+fmt(Hm,1)+' cm) vai embutida a '+fmt(Lc,1)+' cm da frente, embaixo da t\u00e1bua do duto, com o falante invertido (\u00edm\u00e3 virado para a boca). As 4 paredes da boca ligam a frente (a boca inteira, '+fmt(A,1)+' \u00d7 '+fmt(Hm,1)+' cm) ao fundo quadrado de '+fmt(s,1)+' cm em volta do furo do falante; as medidas delas s\u00e3o pela face de dentro e as bordas levam chanfro: confira no gabarito antes de cortar. O refor\u00e7o de acabamento atr\u00e1s das paredes da boca n\u00e3o entra na conta. Pe\u00e7as da mesma linha saem id\u00eanticas: d\u00e1 para cortar juntas. Acrescente a perda de serra e confira o furo do falante no manual.</div>'+
+'<div class="jh-hint">Ordem de montagem: tampo e fundo v\u00e3o inteiros, na largura toda da caixa. As laterais'+(n>1?' e a divis\u00f3ria':'')+' encaixam entre o tampo e o fundo, e a traseira inteira fecha por tr\u00e1s. A frente fica aberta: embaixo \u00e9 a boca (horn), em cima \u00e9 o duto. A t\u00e1bua de baixo do duto vai na largura da c\u00e2mara, a '+fmt(h,1)+' cm do tampo, da frente at\u00e9 '+fmt(Lb,1)+' cm para dentro, e '+(nd>1?'as '+nd+' travessas do duto ficam':'a travessa do duto fica')+' em p\u00e9 entre ela e o tampo, dividindo o duto em '+nds+' dutinhos de '+fmt(wsl,1)+' cm. A madeira do falante ('+fmt(A,1)+' \u00d7 '+fmt(Hm,1)+' cm) vai embutida a '+fmt(Lc,1)+' cm da frente, embaixo da t\u00e1bua do duto, com o falante invertido (\u00edm\u00e3 virado para a boca). A boca \u00e9 reta ('+fmt(A,1)+' \u00d7 '+fmt(Hm,1)+' cm): o fundo da caixa, '+(n>1?'a lateral e a divis\u00f3ria':'as laterais')+' e a t\u00e1bua de baixo do duto j\u00e1 formam a boca, sem paredes inclinadas. Pe\u00e7as da mesma linha saem id\u00eanticas: d\u00e1 para cortar juntas. Acrescente a perda de serra e confira o furo do falante no manual.</div>'+
 '<h3 style="margin-top:18px">Montagem (vista explodida)</h3>'+explodedSvg(We,He,De,C,P,v)+
 '<div class="jh-hint">As letras s\u00e3o as mesmas da lista de pe\u00e7as.</div>'+
 '<h3 style="margin-top:18px">Pe\u00e7as desenhadas (cm)</h3><div class="jh-pieces">'+dr+'<div class="jh-piece"><div class="jh-pname">Caixa montada <span>medidas por fora</span></div>'+assembledSvg(We,He,De,v)+'</div></div>'+
@@ -284,14 +283,8 @@ for(ch=0;ch<n;ch++){
 var x0=t+ch*(A+t),y0=t,yd=y0+Hm,sx0=x0+(A-s)/2,sy0=y0+(Hm-s)/2,last=ch===n-1,first=ch===0;
 pcs.push({g:box(x0,x0+A,y0,yd,Lc,Lc+ft),o:[0,0,-e*0.2],L:Lk.F,front:1,fz:Lc,cx:x0+A/2,cy:y0+Hm/2,an:first?[x0+A*0.08,y0+Hm*0.1,Lc]:null});
 pcs.push({g:box(x0,x0+A,yd,yd+t,0,Lb),o:[0,e*0.35,-e*0.5],L:Lk.DP,an:last?[x0+A*0.9,yd+t,Lb*0.6]:null});
-var xb1=x0+ws,xb2=x0+2*ws+t;
-pcs.push({g:box(xb1,xb1+t,yd+t,y0+Hi,0,Lb),o:[0,e*0.35,-e*0.5],L:Lk.DT,an:first?[xb1+t/2,y0+Hi,Lb*0.2]:null});
-pcs.push({g:box(xb2,xb2+t,yd+t,y0+Hi,0,Lb),o:[0,e*0.35,-e*0.5],L:Lk.DT});
-var oz=[0,0,-e*0.95];
-pcs.push({g:{base:[[x0,yd,0],[x0+A,yd,0],[sx0+s,sy0+s,Lc],[sx0,sy0+s,Lc]],T:[0,-t,0]},o:oz,L:Lk.HT,an:last?[x0+A*0.75,yd-t,Lc*0.2]:null});
-pcs.push({g:{base:[[x0,y0,0],[x0+A,y0,0],[sx0+s,sy0,Lc],[sx0,sy0,Lc]],T:[0,t,0]},o:oz,L:Lk.HT});
-pcs.push({g:{base:[[x0,y0,0],[x0,yd,0],[sx0,sy0+s,Lc],[sx0,sy0,Lc]],T:[t,0,0]},o:oz,L:Lk.HS,an:first?[x0+t,y0+Hm*0.3,Lc*0.25]:null});
-pcs.push({g:{base:[[x0+A,y0,0],[x0+A,yd,0],[sx0+s,sy0+s,Lc],[sx0+s,sy0,Lc]],T:[-t,0,0]},o:oz,L:Lk.HS});
+for(var kb=1;kb<=v.nd;kb++){var xb=x0+kb*ws+(kb-1)*t;
+pcs.push({g:box(xb,xb+t,yd+t,y0+Hi,0,Lb),o:[0,e*0.35,-e*0.5],L:Lk.DT,an:(first&&kb===1)?[xb+t/2,y0+Hi,Lb*0.2]:null});}
 if(v.trav.m!=='none'){var bw=v.trav.bw,zc=v.trav.zc,bz0=zc-bw/2,bz1=zc+bw/2,yc=y0+Hm/2,a=x0,bb=x0+A,mm=(a+bb)/2;
 if(v.trav.m==='x'){pcs.push({g:box(mm-t/2,mm+t/2,y0,y0+v.trav.vLen,bz0,bz1),o:[0,0,0],L:Lk.TV,an:last?[mm,y0+v.trav.vLen,bz1]:null});pcs.push({g:box(a,bb,yc-t/2,yc+t/2,bz0,bz1),o:[0,0,0],L:Lk.TH,an:last?[bb-A*0.15,yc,bz1]:null});}
 else pcs.push({g:box(a,bb,yc-t/2,yc+t/2,bz0,bz1),o:[0,0,0],L:Lk.TH,an:last?[bb-A*0.15,yc,bz1]:null});}
@@ -359,22 +352,17 @@ function Q(x,y){var q=pr([x,y,0]);return q[0].toFixed(2)+','+q[1].toFixed(2);}
 function pol(pts,fill,st,w){var o='';for(var i=0;i<pts.length;i++)o+=(i?' ':'')+Q(pts[i][0],pts[i][1]);return '<polygon points="'+o+'" fill="'+fill+'" stroke="'+(st||'none')+'" stroke-width="'+(w||sw)+'" stroke-linejoin="round"/>';}
 for(ch=0;ch<v.n;ch++){
 var x0=t+ch*(A+t),y0=t,yd=y0+Hm,sx0=x0+(A-s)/2,sy0=y0+(Hm-s)/2;
-var o=[[x0,y0],[x0+A,y0],[x0+A,yd],[x0,yd]],r=[[sx0,sy0],[sx0+s,sy0],[sx0+s,sy0+s],[sx0,sy0+s]];
-g+=pol(o,'#05080a','#9fd3ff',sw);
-g+=pol([o[0],o[1],r[1],r[0]],'#5d7488');
-g+=pol([o[3],o[2],r[2],r[3]],'#2a3b4b');
-g+=pol([o[0],o[3],r[3],r[0]],'#1b2936');
-g+=pol([o[1],o[2],r[2],r[1]],'#22323f');
-g+=pol(r,'#24384a','#9fd3ff',sw);
-var cc=pr([x0+A/2,y0+Hm/2,0]),dd=Math.min(d,s*0.96);
+var o=[[x0,y0],[x0+A,y0],[x0+A,yd],[x0,yd]];
+g+=pol(o,'#24384a','#9fd3ff',sw);
+var cc=pr([x0+A/2,y0+Hm/2,0]),dd=Math.min(d,Hm*0.96,A*0.96);
 g+='<circle cx="'+cc[0]+'" cy="'+cc[1]+'" r="'+dd/2+'" fill="#4a5f72" stroke="#9fd3ff" stroke-width="'+sw*1.2+'"/>';
 g+='<circle cx="'+cc[0]+'" cy="'+cc[1]+'" r="'+dd*0.42+'" fill="#2c3d4d" stroke="#7d93a6" stroke-width="'+sw+'"/>';
 g+='<circle cx="'+cc[0]+'" cy="'+cc[1]+'" r="'+dd*0.27+'" fill="#3a4d5e" stroke="#9fd3ff" stroke-width="'+sw+'"/>';
 g+='<circle cx="'+cc[0]+'" cy="'+cc[1]+'" r="'+dd*0.16+'" fill="#526575" stroke="#9fd3ff" stroke-width="'+sw*0.7+'"/>';
 g+='<circle cx="'+cc[0]+'" cy="'+cc[1]+'" r="'+dd*0.06+'" fill="#05080a"/>';
 g+=pol([[x0,yd],[x0+A,yd],[x0+A,yd+t],[x0,yd+t]],'#62f0a0','#62f0a0',sw*0.5);
-for(j=0;j<3;j++){var xa=x0+j*(ws+t);g+=pol([[xa,yd+t],[xa+ws,yd+t],[xa+ws,y0+Hi],[xa,y0+Hi]],'#020405','#42d4ff',sw*1.6);
-if(j<2)g+=pol([[xa+ws,yd+t],[xa+ws+t,yd+t],[xa+ws+t,y0+Hi],[xa+ws,y0+Hi]],'#62f0a0','#62f0a0',sw*0.5);}
+for(j=0;j<v.nds;j++){var xa=x0+j*(ws+t);g+=pol([[xa,yd+t],[xa+ws,yd+t],[xa+ws,y0+Hi],[xa,y0+Hi]],'#020405','#42d4ff',sw*1.6);
+if(j<v.nd)g+=pol([[xa+ws,yd+t],[xa+ws+t,yd+t],[xa+ws+t,y0+Hi],[xa+ws,y0+Hi]],'#62f0a0','#62f0a0',sw*0.5);}
 }
 return g;
 }
@@ -398,7 +386,7 @@ g+=lab([0,0,0],[We,0,0],[0,fs*1.3],fmt(We,1)+nm('largura'),0);
 g+='<text x="'+(pr([0,He/2,0])[0]-fs*0.6)+'" y="'+pr([0,He/2,0])[1]+'" '+tx+' transform="rotate(-90 '+(pr([0,He/2,0])[0]-fs*0.6)+' '+pr([0,He/2,0])[1]+')">'+fmt(He,1)+nm('altura')+'</text>';
 g+=lab([We,0,0],[We,0,De],[fs*0.9,fs*0.6],fmt(De,1)+nm('profundidade'),1);
 var vbx=minx-padx,vbw=maxx-minx+padx*2,bfs=Math.min(fs*0.55,vbw/52),by=pr([0,0,0])[1]+fs*2.4;
-g+='<text x="'+(vbx+vbw/2)+'" y="'+by+'" fill="#9fd3ff" font-size="'+bfs+'" font-family="Arial,sans-serif" text-anchor="middle">duto em cima: 3 dutinhos de '+fmt(v.ws,1)+' \u00d7 '+fmt(v.h,1)+' cm por c\u00e2mara, '+fmt(v.L,1)+' cm de comprimento</text>';
+g+='<text x="'+(vbx+vbw/2)+'" y="'+by+'" fill="#9fd3ff" font-size="'+bfs+'" font-family="Arial,sans-serif" text-anchor="middle">duto em cima: '+v.nds+' dutinhos de '+fmt(v.ws,1)+' \u00d7 '+fmt(v.h,1)+' cm por c\u00e2mara, '+fmt(v.L,1)+' cm de comprimento</text>';
 g+='<text x="'+(vbx+vbw/2)+'" y="'+(by+bfs*1.4)+'" fill="#9fd3ff" font-size="'+bfs+'" font-family="Arial,sans-serif" text-anchor="middle">boca '+fmt(v.Lc,1)+' cm (toca em '+fmt(v.cf,0)+' Hz) \u00b7 falante invertido no fundo da boca</text>';
 return g+'</svg>';
 }
@@ -577,6 +565,9 @@ $('suggest').addEventListener('click',suggest);
 ['hpon','lpon','hpf','hps','lpf','lps'].forEach(function(id){$(id).addEventListener('change',function(){drawFilt();if(started)calc();});$(id).addEventListener('input',drawFilt);});
 $('fb').addEventListener('input',drawFilt);
 $('trav').addEventListener('change',function(){if(started)calc();});
+$('dtrav').addEventListener('change',function(){if(started)calc();});
+function fitW(){var sc=document.getElementById('jholsom-dgcalc'),cw=document.documentElement.clientWidth;if(!sc||!cw)return;sc.style.setProperty('width',cw+'px','important');sc.style.setProperty('margin-left',(-cw/2)+'px','important');}
+fitW();window.addEventListener('resize',fitW);
 drawFilt();
 $('calculate').addEventListener('click',calc);
 calc();
