@@ -11,7 +11,8 @@ var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,null,fal
 while((node=walker.nextNode())){
 if(node.nodeValue.indexOf('jholsom-caixa-selada')!==-1){
 var par=node.parentNode;
-if(par&&/^(P|DIV|SPAN)$/i.test(par.tagName)){
+while(par&&par.parentNode&&par.parentNode!==document.body&&/^(CODE|SPAN|B|STRONG|EM|I|FONT|SMALL|PRE)$/i.test(par.tagName)&&/^(PRE|P|DIV|SPAN|CODE|B|STRONG|EM|I|FONT|SMALL)$/i.test(par.parentNode.tagName)&&par.parentNode.textContent.replace(/\s/g,'')===node.nodeValue.replace(/\s/g,''))par=par.parentNode;
+if(par&&par!==document.body&&/^(P|DIV|SPAN|PRE|CODE|H[1-6]|LI|B|STRONG|EM|I|FONT|SMALL)$/i.test(par.tagName)){
 host=document.createElement('div');
 host.id='jholsom-caixa-selada';
 par.parentNode.insertBefore(host,par.nextSibling);
